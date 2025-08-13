@@ -1,56 +1,32 @@
 package bike.rapido.patterns.behavioral.strategy;
 
-import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
-class Item {
-
-    private String upcCode;
-    private int price;
-
-    public Item(String upc, int cost) {
-        this.upcCode = upc;
-        this.price = cost;
-    }
-
-    public String getUpcCode() {
-        return upcCode;
-    }
-
-    public int getPrice() {
-        return price;
-    }
-
-}
-
 public class ShoppingCart {
-
-    //List of items
-    List<Item> items;
-
-    public ShoppingCart() {
-        this.items = new ArrayList<Item>();
-    }
+    private final List<Item> items = new ArrayList<>();
 
     public void addItem(Item item) {
-        this.items.add(item);
+        items.add(item);
     }
 
     public void removeItem(Item item) {
-        this.items.remove(item);
+        items.remove(item);
     }
 
     public int calculateTotal() {
-        int sum = 0;
-        for (Item item : items) {
-            sum += item.getPrice();
-        }
-        return sum;
+        return items.stream()
+                .mapToInt(Item::getPrice)
+                .sum();
     }
 
     public void pay(PaymentStrategy paymentMethod) {
         int amount = calculateTotal();
+        System.out.println("Total amount: " + amount);
         paymentMethod.processPayment(amount);
+    }
+
+    public int getItemCount() {
+        return items.size();
     }
 }
